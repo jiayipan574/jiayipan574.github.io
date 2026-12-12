@@ -2497,6 +2497,11 @@ function omniModel(scene,data,mapping){
  base.scale.setScalar(.0078);base.position.y=-.26;
  const palette=[modelMaterial(0xc9d0dc,.36,.47),modelMaterial(0x333e54,.37,.23),modelMaterial(0xf4f5fc,.34,.18),modelMaterial(0x124acf,.24,.15),modelMaterial(0xb9202b,.34,.13),modelMaterial(0x858fa1,.29,.53),modelMaterial(0xf2bd00,.44,.18)];
  palette.forEach(m=>m.side=THREE.DoubleSide);
+ // Spread the rim reflection across the orbit so it never washes out the pedal edges.
+ if(!mapping){
+   scene.environmentIntensity=.44;
+   for(const material of palette)material.roughness=.8;
+ }
  const layers=[0,1].map(()=>{
    let carriage=new THREE.Group(),pad=new THREE.Group();base.add(carriage);carriage.add(pad);return {carriage,pad};
  });
